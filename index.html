@@ -36,16 +36,102 @@ button.action:disabled{opacity:.45;cursor:not-allowed}
 #resultText{font-size:1.25rem;font-weight:800;min-height:34px;margin:14px}
 #roundInfo{font-weight:700;color:#536477}
 .hidden-card{background:repeating-linear-gradient(135deg,#2c3e50,#2c3e50 14px,#34495e 14px,#34495e 28px)}
+
+.game-hud{display:none}
+.game-hud.active{display:block}
+#stageMenu,#stageCredits,#stageVictory,#stageDefeat{max-width:900px;min-height:calc(100vh - 44px);display:none;align-items:center;justify-content:center;flex-direction:column;padding:32px 20px}
+#stageMenu.active,#stageCredits.active,#stageVictory.active,#stageDefeat.active{display:flex}
+#stageMenu{position:relative;overflow:hidden;border-radius:24px;color:#f4f7fb;background:radial-gradient(circle at 20% 15%,#31536d 0,transparent 32%),radial-gradient(circle at 85% 80%,#173e43 0,transparent 35%),linear-gradient(145deg,#172536,#263b50 55%,#101c2b);box-shadow:0 18px 50px #14243a35}
+.menu-molecule{font-size:clamp(2rem,7vw,4rem);letter-spacing:.22em;color:#8bc9c2;opacity:.8;text-shadow:0 0 22px #55b7b088;margin:10px}
+.menu-title{font-size:clamp(2.7rem,8vw,5.4rem);letter-spacing:-.04em;margin:8px 0;color:#fff}
+.demo-tag{display:inline-block;border:1px solid #e2a52b;color:#ffd77c;border-radius:999px;padding:6px 14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.menu-sub{color:#c5d3df;margin:8px 0 24px}
+.menu-actions{display:flex;flex-direction:column;gap:12px;width:min(320px,90%)}
+.menu-actions .action{width:100%;padding:15px 20px}
+#stageMenu .action{background:#35536b}
+#stageMenu .action.primary,#stageVictory .action.primary{background:#1e9b68}
+#stageMenu .action:disabled{opacity:.4}
+#stageCredits,#stageVictory,#stageDefeat{background:linear-gradient(145deg,#172536,#2c4054);color:#f4f7fb;border-radius:24px;box-shadow:0 18px 50px #14243a25}
+.credit-names{font-size:clamp(1.15rem,3vw,1.55rem);line-height:2.1;color:#e6eef5}
+.end-score{font-size:1.35rem;font-weight:800;margin:16px;color:#f7d58a}
+.end-title{font-size:clamp(2rem,6vw,3.5rem);margin:8px 0;color:#fff}
+.end-message{color:#d1deea;max-width:560px}
+@media(max-width:600px){#stageMenu,#stageCredits,#stageVictory,#stageDefeat{min-height:calc(100vh - 28px);padding:24px 12px}}
 @media(max-width:600px){body{padding:14px 8px}.card{width:min(42vw,210px);min-width:0}.arena{gap:10px}.option .card{width:min(28vw,150px);min-width:0}.option{max-width:29vw}}
+
+/* Recursos de acessibilidade */
+.access-toolbar{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;margin:-22px -22px 18px;background:#fff;border-bottom:2px solid #cbd5e1;box-shadow:0 2px 8px #14243a18}
+.access-toolbar button{border:2px solid #203044;border-radius:9px;background:#fff;color:#203044;padding:10px 14px;font-weight:800;cursor:pointer}
+.access-toolbar button[aria-pressed="true"]{background:#203044;color:#fff;outline:3px solid #e2a52b;outline-offset:2px}
+.access-toolbar button:focus-visible,button:focus-visible,.linha-interativa:focus-visible{outline:4px solid #f0a500!important;outline-offset:3px!important}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+body.colorblind-mode{filter:contrast(1.12)}
+body.colorblind-mode .option.chosen{border:5px solid #111!important;outline:4px dashed #fff;outline-offset:2px;box-shadow:0 0 0 5px #111!important}
+body.colorblind-mode .linha-interativa.selected{background:repeating-linear-gradient(135deg,#fff 0 5px,#222 5px 10px)!important;border:3px solid #000!important}
+body.colorblind-mode .linha-interativa.bot-match{background:repeating-linear-gradient(45deg,#fff 0 5px,#555 5px 10px)!important;border:3px dashed #000!important}
+body.colorblind-mode .score{border:2px solid #203044}
+body.large-text{font-size:1.2em}
+body.large-text h1{font-size:clamp(1.8rem,5vw,2.7rem)}
+.linha-interativa{display:flex;align-items:center;justify-content:center;color:transparent;background:transparent;padding:0;appearance:none}
+.linha-interativa:focus-visible{background:#fff9!important;color:#111}
+@media(max-width:600px){.access-toolbar{margin:-14px -8px 14px}.access-toolbar button{font-size:.9rem;padding:9px}}
+
 </style>
 </head>
 <body>
-<h1>Super Trunfo: Química Orgânica</h1>
-<p class="sub">Escolha sua carta, selecione um atributo e vença melhor de 3!</p>
-<div class="scorebar">
- <div class="score">Rodada: <span id="round">1</span>/3</div>
- <div class="score">Você: <span id="winsPlayer">0</span> vitórias</div>
- <div class="score">Bot: <span id="winsBot">0</span> vitórias</div>
+
+<nav class="access-toolbar" aria-label="Ferramentas de acessibilidade">
+ <button id="colorModeBtn" type="button" aria-pressed="false" onclick="alternarModoDaltonico()">Modo daltônico: desligado</button>
+ <button id="voiceReadBtn" type="button" onclick="lerTelaAtual()">🔊 Ler esta tela</button>
+ <button id="voiceStopBtn" type="button" onclick="pararLeitura()">⏹ Parar voz</button>
+ <button id="textSizeBtn" type="button" aria-pressed="false" onclick="alternarTextoGrande()">Aumentar texto</button>
+</nav>
+<div id="accessAnnouncer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<section id="stageMenu" class="stage active">
+ <div class="menu-molecule" aria-hidden="true">C—C—O · H₃C—CH₂ · C₆H₆</div>
+ <span class="demo-tag">Versão Demo</span>
+ <h1 class="menu-title">Super Orgânicos</h1>
+ <p class="menu-sub">Estratégia, moléculas e desafios em cada rodada.</p>
+ <div class="menu-actions">
+  <button class="action" disabled>vs Jogador</button>
+  <button class="action primary" onclick="iniciarJogo()">Jogar contra Bot</button>
+  <button class="action" onclick="mostrarEtapa('stageCredits')">Créditos</button>
+ </div>
+ <div class="menu-molecule" aria-hidden="true">⌬  ·  ◉—○—◉  ·  ⌬</div>
+</section>
+
+<section id="stageCredits" class="stage">
+ <div class="menu-molecule" aria-hidden="true">⌬  C—C—O  ⌬</div>
+ <h2 class="end-title">Créditos</h2>
+ <div class="credit-names">Rodrigo Kiyoshi Yamashiro<br>Leonardo Censi Lemos</div>
+ <div class="controls"><button class="action primary" onclick="mostrarEtapa('stageMenu')">Voltar</button></div>
+</section>
+
+<section id="stageVictory" class="stage">
+ <div class="menu-molecule" aria-hidden="true">✦  ⌬  ✦</div>
+ <h2 id="victoryTitle" class="end-title">Vitória!</h2>
+ <p id="victoryMessage" class="end-message"></p>
+ <div id="victoryScore" class="end-score"></div>
+ <button class="action primary" onclick="mostrarEtapa('stageMenu')">Jogar Novamente</button>
+</section>
+
+<section id="stageDefeat" class="stage">
+ <div class="menu-molecule" aria-hidden="true">⌬  ·  ◉—○—◉</div>
+ <h2 class="end-title">Fim de jogo</h2>
+ <p class="end-message">O Bot venceu desta vez. Que tal tentar novamente?</p>
+ <div id="defeatScore" class="end-score"></div>
+ <button class="action primary" onclick="mostrarEtapa('stageMenu')">Jogar Novamente</button>
+</section>
+
+<div id="gameHud" class="game-hud">
+ <h1>Super Trunfo: Química Orgânica</h1>
+ <p class="sub">Escolha sua carta, selecione um atributo e vença melhor de 3!</p>
+ <div class="scorebar">
+  <div class="score">Rodada: <span id="round">1</span>/3</div>
+  <div class="score">Você: <span id="winsPlayer">0</span> vitórias</div>
+  <div class="score">Bot: <span id="winsBot">0</span> vitórias</div>
+ </div>
 </div>
 
 <section id="stageSelect" class="stage active">
@@ -100,7 +186,14 @@ const atributos=["carbonos","hidrogenios","oxigenios","nitrogenios","massa","fus
 const nomesAtributos={carbonos:"Carbonos",hidrogenios:"Hidrogênios",oxigenios:"Oxigênios",nitrogenios:"Nitrogênios",massa:"Massa molar",fusao:"Ponto de fusão"};
 
 function embaralhar(lista){return [...lista].sort(()=>Math.random()-.5)}
-function mostrarEtapa(id){document.querySelectorAll(".stage").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active")}
+function mostrarEtapa(id){
+ document.querySelectorAll(".stage").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ const etapasJogo=["stageSelect","stageAttribute","stageResult"];
+ document.getElementById("gameHud").classList.toggle("active",etapasJogo.includes(id));
+ const nomesEtapas={stageMenu:"Menu principal",stageCredits:"Créditos",stageVictory:"Vitória",stageDefeat:"Fim de jogo",stageSelect:"Escolha de carta",stageAttribute:"Escolha de atributo",stageResult:"Resultado da rodada"};
+ anunciarSemVoz(`Tela: ${nomesEtapas[id]||id}.`);
+}
 function atualizarPlacar(){
  document.getElementById("round").textContent=rodada;
  document.getElementById("winsPlayer").textContent=vitoriasJ;
@@ -121,19 +214,25 @@ function prepararRodada(){
  renderizarOpcoes();document.getElementById("confirmChoice").disabled=true;
  atualizarPlacar();mostrarEtapa("stageSelect");
 }
-function cardMarkup(carta){return `<img class="card-img" src="${carta.imagem}" alt="${carta.nome}">`}
+function cardMarkup(carta){return `<img class="card-img" src="${carta.imagem}" alt="Ilustração da carta ${carta.nome}">`}
 function renderizarOpcoes(){
  const area=document.getElementById("playerOptions");
  area.innerHTML="";
  opcoesJogador.forEach((carta,i)=>{
   const btn=document.createElement("button");btn.className="option";btn.type="button";
+  btn.setAttribute("aria-label",`Selecionar carta ${carta.nome}`);
   btn.innerHTML=`<div class="card-wrap"><div class="card">${cardMarkup(carta)}</div><div class="card-label">${carta.nome}</div></div>`;
-  btn.onclick=()=>{cartaEscolhida=carta;area.querySelectorAll(".option").forEach(x=>x.classList.remove("chosen"));btn.classList.add("chosen");document.getElementById("confirmChoice").disabled=false};
+  btn.onclick=()=>{cartaEscolhida=carta;area.querySelectorAll(".option").forEach(x=>x.classList.remove("chosen"));btn.classList.add("chosen");document.getElementById("confirmChoice").disabled=false;
+   anunciar(`Carta ${carta.nome} selecionada. Ative Confirmar carta para continuar.`);
+  };
   area.appendChild(btn);
  });
 }
 function renderizarCartaComAtributos(container,carta,interativa){
- container.innerHTML=cardMarkup(carta)+`<div class="atributos-overlay">${atributos.map(a=>`<div class="linha-interativa ${atributoSelecionado===a?'selected':''}" ${interativa?`onclick="selecionarAtributo('${a}',this)"`:''}></div>`).join("")}</div>`;
+ container.innerHTML=cardMarkup(carta)+`<div class="atributos-overlay">${atributos.map(a=>{
+  const valor=carta.atributos[a];
+  return `<button type="button" class="linha-interativa ${atributoSelecionado===a?'selected':''}" aria-label="${nomesAtributos[a]}: ${valor}${interativa?'. Selecionar atributo.':''}" title="${nomesAtributos[a]}: ${valor}" ${interativa?`onclick="selecionarAtributo('${a}',this)"`:'disabled'}>${interativa?`<span class="sr-only">${nomesAtributos[a]}: ${valor}</span>`:''}</button>`;
+ }).join("")}</div>`;
 }
 function confirmarEscolha(){
  if(!cartaEscolhida)return;
@@ -149,6 +248,7 @@ function selecionarAtributo(attr,el){
  atributoSelecionado=attr;
  document.querySelectorAll("#playerCard .linha-interativa").forEach(x=>x.classList.remove("selected"));
  el.classList.add("selected");document.getElementById("duelButton").disabled=false;
+ anunciar(`${nomesAtributos[attr]} selecionado. Valor da sua carta: ${cartaEscolhida.atributos[attr]}.`);
 }
 function duelar(){
  if(!atributoSelecionado||!cartaEscolhida||!cartaBotEscolhida)return;
@@ -162,24 +262,102 @@ function duelar(){
  else if(vB>vJ){vitoriasB++;texto=`O Bot venceu a rodada! 🤖 ${vJ} × ${vB}`;}
  else{texto=`Empate na rodada! 🤝 ${vJ} × ${vB}`;}
  document.getElementById("resultText").textContent=texto;
+ anunciar(`${texto} ${nomesAtributos[atributoSelecionado]}: você ${vJ}, bot ${vB}.`);
  document.getElementById("roundInfo").textContent=`Atributo: ${nomesAtributos[atributoSelecionado]} | Placar: você ${vitoriasJ} × ${vitoriasB} bot`;
  atualizarPlacar();
  const acabou=(vitoriasJ===2||vitoriasB===2||rodada===3);
  document.getElementById("nextRound").style.display=acabou?"none":"inline-block";
  document.getElementById("restart").style.display=acabou?"inline-block":"none";
  if(acabou){
-  document.getElementById("roundInfo").textContent+= " — melhor de 3 concluído.";
+  encerrarJogo();
+  return;
  }
  mostrarEtapa("stageResult");
 }
 function proximaRodada(){rodada++;prepararRodada()}
 function encerrarJogo(){
- document.getElementById("resultText").textContent=vitoriasJ>vitoriasB?"🏆 Você venceu a melhor de 3!":vitoriasB>vitoriasJ?"🤖 O Bot venceu a melhor de 3!":"🤝 A partida terminou empatada!";
- document.getElementById("roundInfo").textContent=`Placar final: você ${vitoriasJ} × ${vitoriasB} bot`;
- document.getElementById("nextRound").style.display="none";document.getElementById("restart").style.display="inline-block";
- mostrarEtapa("stageResult");
+ const placar=`Placar final: você ${vitoriasJ} × ${vitoriasB} bot`;
+ if(vitoriasJ>=vitoriasB){
+  document.getElementById("victoryTitle").textContent=vitoriasJ===vitoriasB?"Partida empatada!":"🏆 Você venceu!";
+  document.getElementById("victoryMessage").textContent=vitoriasJ===vitoriasB?"Um empate absoluto! Foi uma disputa equilibrada.":"Parabéns! Você venceu a melhor de 3.";
+  document.getElementById("victoryScore").textContent=placar;
+  mostrarEtapa("stageVictory");
+ }else{
+  document.getElementById("defeatScore").textContent=placar;
+  mostrarEtapa("stageDefeat");
+ }
 }
-window.onload=iniciarJogo;
+
+function anunciar(mensagem){
+ const area=document.getElementById("accessAnnouncer");
+ if(area) area.textContent=mensagem;
+ if(window.speechSynthesis && window.__leituraAutomatica){
+  falar(mensagem);
+ }
+}
+function falar(texto){
+ if(!("speechSynthesis" in window)){
+  anunciarSemVoz("Este navegador não oferece leitura de voz. Experimente um leitor de tela do sistema.");
+  return;
+ }
+ window.speechSynthesis.cancel();
+ const fala=new SpeechSynthesisUtterance(texto);
+ fala.lang="pt-BR";fala.rate=0.92;fala.pitch=1;
+ window.speechSynthesis.speak(fala);
+}
+function anunciarSemVoz(texto){
+ const area=document.getElementById("accessAnnouncer");
+ if(area) area.textContent=texto;
+}
+function pararLeitura(){
+ if("speechSynthesis" in window) window.speechSynthesis.cancel();
+ window.__leituraAutomatica=false;
+ anunciarSemVoz("Leitura interrompida.");
+}
+function alternarModoDaltonico(){
+ const ativo=document.body.classList.toggle("colorblind-mode");
+ const botao=document.getElementById("colorModeBtn");
+ botao.setAttribute("aria-pressed",String(ativo));
+ botao.textContent=ativo?"Modo daltônico: ligado":"Modo daltônico: desligado";
+ anunciarSemVoz(ativo?"Modo daltônico ativado. Seleções agora usam contornos e padrões além das cores.":"Modo daltônico desativado.");
+}
+function alternarTextoGrande(){
+ const ativo=document.body.classList.toggle("large-text");
+ const botao=document.getElementById("textSizeBtn");
+ botao.setAttribute("aria-pressed",String(ativo));
+ botao.textContent=ativo?"Texto normal":"Aumentar texto";
+ anunciarSemVoz(ativo?"Texto ampliado.":"Tamanho de texto normal.");
+}
+function textoDaTelaAtual(){
+ const etapa=document.querySelector(".stage.active");
+ if(!etapa) return "Tela do jogo.";
+ const clone=etapa.cloneNode(true);
+ clone.querySelectorAll(".sr-only").forEach(e=>e.remove());
+ let texto=clone.innerText||clone.textContent||"";
+ texto=texto.replace(/\\s+/g," ").trim();
+ const hud=document.getElementById("gameHud");
+ if(hud && hud.classList.contains("active")) texto=hud.innerText+" "+texto;
+ // Complementa a tela de seleção com nomes claros das cartas disponíveis.
+ if(etapa.id==="stageSelect" && typeof opcoesJogador!=="undefined"){
+  texto+=" Suas cartas: "+opcoesJogador.map((c,i)=>`${i+1}: ${c.nome}`).join("; ")+".";
+ }
+ if(etapa.id==="stageAttribute" && typeof cartaEscolhida!=="undefined" && cartaEscolhida){
+  texto+=" Atributos da sua carta: "+atributos.map(a=>`${nomesAtributos[a]} ${cartaEscolhida.atributos[a]}`).join("; ")+".";
+ }
+ if(etapa.id==="stageResult" && typeof cartaEscolhida!=="undefined" && cartaEscolhida && cartaBotEscolhida){
+  texto+=" Sua carta: "+cartaEscolhida.nome+". Carta do bot: "+cartaBotEscolhida.nome+".";
+ }
+ return texto||"Conteúdo da tela.";
+}
+function lerTelaAtual(){
+ window.__leituraAutomatica=true;
+ falar(textoDaTelaAtual());
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape") pararLeitura();
+});
+
+window.onload=()=>mostrarEtapa("stageMenu");
 </script>
 </body>
 </html>
