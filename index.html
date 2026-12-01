@@ -299,16 +299,15 @@ function duelar(){
  else if(vB>vJ){vitoriasB++;texto=`O Bot venceu a rodada! 🤖 ${vJ} × ${vB}`;}
  else{texto=`Empate na rodada! 🤝 ${vJ} × ${vB}`;}
  document.getElementById("resultText").textContent=texto;
- anunciar(`${texto} ${nomesAtributos[atributoSelecionado]}: sua carta ${cartaEscolhida.nome}, valor ${vJ}; carta do bot ${cartaBotEscolhida.nome}, valor ${vB}.`);
+ anunciar(`${texto} ${nomesAtributos[atributoSelecionado]}: você ${vJ}, bot ${vB}.`);
  document.getElementById("roundInfo").textContent=`Atributo: ${nomesAtributos[atributoSelecionado]} | Placar: você ${vitoriasJ} × ${vitoriasB} bot`;
  atualizarPlacar();
  const acabou=(vitoriasJ===2||vitoriasB===2||rodada===3);
  document.getElementById("nextRound").style.display=acabou?"none":"inline-block";
  document.getElementById("restart").style.display=acabou?"inline-block":"none";
  if(acabou){
-  document.getElementById("nextRound").style.display="none";
-  document.getElementById("restart").style.display="inline-block";
-  document.getElementById("roundInfo").textContent += " | Partida encerrada.";
+  encerrarJogo();
+  return;
  }
  mostrarEtapa("stageResult");
 }
