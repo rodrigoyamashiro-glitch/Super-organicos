@@ -19,12 +19,12 @@ h2{margin:10px 0}
 .option{border:3px solid transparent;border-radius:14px;padding:0;background:transparent;cursor:pointer;transition:.18s}
 .option:hover{transform:translateY(-5px)}
 .option.chosen{border-color:var(--gold);box-shadow:0 0 0 4px #e2a52b33}
-.card{width:min(260px,27vw);min-width:190px;aspect-ratio:300/533;background:#fff;border:2px solid #34495e;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 5px 15px #14243a22}
+.card{width:min(360px,38vw);min-width:280px;aspect-ratio:300/533;background:#fff;border:2px solid #34495e;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 5px 15px #14243a22}
 .card-img{width:100%;height:100%;object-fit:cover;display:block}
 .card-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
 .card-label{font-weight:700}
 .arena{display:flex;justify-content:center;align-items:flex-start;gap:24px;flex-wrap:wrap;margin:20px auto}
-.atributos-overlay{position:absolute;top:47.5%;left:10%;width:80%;height:37.5%;z-index:3;display:flex;flex-direction:column}
+.atributos-overlay{position:absolute;top:47%;left:7%;width:86%;height:39%;z-index:3;display:flex;flex-direction:column;gap:2px}
 .linha-interativa{flex:1;width:100%;cursor:pointer;border:1px dashed transparent}
 .linha-interativa:hover{background:#3498db33;border-color:#3498db99}
 .linha-interativa.selected{background:#3498db55!important;border:2px solid #2476b8!important}
@@ -57,7 +57,24 @@ button.action:disabled{opacity:.45;cursor:not-allowed}
 .end-title{font-size:clamp(2rem,6vw,3.5rem);margin:8px 0;color:#fff}
 .end-message{color:#d1deea;max-width:560px}
 @media(max-width:600px){#stageMenu,#stageCredits,#stageVictory,#stageDefeat{min-height:calc(100vh - 28px);padding:24px 12px}}
-@media(max-width:600px){body{padding:14px 8px}.card{width:min(42vw,210px);min-width:0}.arena{gap:10px}.option .card{width:min(28vw,150px);min-width:0}.option{max-width:29vw}}
+@media(max-width:700px){
+ body{padding:10px 8px}
+ .access-toolbar{position:sticky;top:0;margin:-10px -8px 14px;padding:8px 5px;gap:6px}
+ .access-toolbar button{font-size:.88rem;padding:10px 9px}
+ .card{width:min(88vw,360px);min-width:0}
+ .arena{gap:18px;flex-direction:column;align-items:center}
+ .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .option{width:100%;max-width:none}
+ .option .card{width:100%;min-width:0}
+ .option .card-label{font-size:1rem}
+ .linha-interativa .attr-visible{font-size:clamp(12px,3.2vw,16px)}
+ .controls button.action{min-height:48px;width:min(100%,360px)}
+ .controls{align-items:center;flex-direction:column}
+}
+@media(max-width:380px){
+ .options{grid-template-columns:1fr}
+ .option .card{width:min(82vw,320px);margin:auto}
+}
 
 /* Recursos de acessibilidade */
 .access-toolbar{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;margin:-22px -22px 18px;background:#fff;border-bottom:2px solid #cbd5e1;box-shadow:0 2px 8px #14243a18}
@@ -72,8 +89,25 @@ body.colorblind-mode .linha-interativa.bot-match{background:repeating-linear-gra
 body.colorblind-mode .score{border:2px solid #203044}
 body.large-text{font-size:1.2em}
 body.large-text h1{font-size:clamp(1.8rem,5vw,2.7rem)}
-.linha-interativa{display:flex;align-items:center;justify-content:center;color:transparent;background:transparent;padding:0;appearance:none}
-.linha-interativa:focus-visible{background:#fff9!important;color:#111}
+.linha-interativa{display:flex;align-items:center;justify-content:flex-start;color:#142536;background:rgba(255,255,255,.97);padding:2px 8px;appearance:none;text-align:left;border:1px solid #526273;border-radius:4px;min-height:0;overflow:visible}
+.linha-interativa .attr-visible{display:flex;align-items:center;justify-content:space-between;gap:7px;width:100%;font-size:clamp(12px,1.25vw,16px);line-height:1.15;font-weight:800}
+.linha-interativa .attr-name{white-space:nowrap}
+.linha-interativa .attr-value{font-size:1.12em;min-width:34px;text-align:right}
+.linha-interativa .attr-status{font-size:.78em;font-weight:900;letter-spacing:.02em;padding:2px 4px;background:#142536;color:#fff;border-radius:3px;white-space:nowrap}
+.linha-interativa.selected{background:#fff!important;border:3px solid #111!important;box-shadow:inset 0 0 0 2px #f0c44b}
+.linha-interativa.selected .attr-status{background:#111;color:#fff}
+.linha-interativa.bot-match{background:#fff!important;border:3px dashed #111!important}
+body.colorblind-mode .linha-interativa{background:#fff!important;color:#111!important;border:1px solid #111!important}
+body.colorblind-mode .linha-interativa.selected{background:repeating-linear-gradient(135deg,#fff 0 5px,#e3e3e3 5px 10px)!important;border:3px solid #000!important}
+body.colorblind-mode .linha-interativa.bot-match{background:repeating-linear-gradient(45deg,#fff 0 5px,#ddd 5px 10px)!important;border:3px dashed #000!important}
+.linha-interativa:focus-visible{background:#fff!important;color:#111;outline:4px solid #f0a500!important;outline-offset:1px}
+.linha-interativa:disabled{opacity:1;cursor:default;color:#142536;-webkit-text-fill-color:#142536}
+#resultPlayer .linha-interativa.selected,#resultBot .linha-interativa.bot-match{font-weight:900;min-height:0}
+#resultText,#roundInfo{max-width:760px;margin:12px auto;padding:10px;border-radius:10px;background:#fff;color:#142536}
+#stageVictory,#stageDefeat{gap:12px}
+.final-attribute{font-size:1.1rem;font-weight:800;background:#fff;color:#142536;border:2px solid #203044;border-radius:10px;padding:12px;margin:8px auto;max-width:760px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 @media(max-width:600px){.access-toolbar{margin:-14px -8px 14px}.access-toolbar button{font-size:.9rem;padding:9px}}
 
 </style>
@@ -82,7 +116,7 @@ body.large-text h1{font-size:clamp(1.8rem,5vw,2.7rem)}
 
 <nav class="access-toolbar" aria-label="Ferramentas de acessibilidade">
  <button id="colorModeBtn" type="button" aria-pressed="false" onclick="alternarModoDaltonico()">Modo daltônico: desligado</button>
- <button id="voiceReadBtn" type="button" onclick="lerTelaAtual()">🔊 Ler esta tela</button>
+ <button id="voiceReadBtn" type="button" onclick="lerTelaAtual()">🔊 Ler tela e cartas</button>
  <button id="voiceStopBtn" type="button" onclick="pararLeitura()">⏹ Parar voz</button>
  <button id="textSizeBtn" type="button" aria-pressed="false" onclick="alternarTextoGrande()">Aumentar texto</button>
 </nav>
@@ -223,7 +257,7 @@ function renderizarOpcoes(){
   btn.setAttribute("aria-label",`Selecionar carta ${carta.nome}`);
   btn.innerHTML=`<div class="card-wrap"><div class="card">${cardMarkup(carta)}</div><div class="card-label">${carta.nome}</div></div>`;
   btn.onclick=()=>{cartaEscolhida=carta;area.querySelectorAll(".option").forEach(x=>x.classList.remove("chosen"));btn.classList.add("chosen");document.getElementById("confirmChoice").disabled=false;
-   anunciar(`Carta ${carta.nome} selecionada. Ative Confirmar carta para continuar.`);
+   anunciar(`Carta selecionada. ${descreverCarta(carta)} Ative Confirmar carta para continuar.`);
   };
   area.appendChild(btn);
  });
@@ -231,7 +265,9 @@ function renderizarOpcoes(){
 function renderizarCartaComAtributos(container,carta,interativa){
  container.innerHTML=cardMarkup(carta)+`<div class="atributos-overlay">${atributos.map(a=>{
   const valor=carta.atributos[a];
-  return `<button type="button" class="linha-interativa ${atributoSelecionado===a?'selected':''}" aria-label="${nomesAtributos[a]}: ${valor}${interativa?'. Selecionar atributo.':''}" title="${nomesAtributos[a]}: ${valor}" ${interativa?`onclick="selecionarAtributo('${a}',this)"`:'disabled'}>${interativa?`<span class="sr-only">${nomesAtributos[a]}: ${valor}</span>`:''}</button>`;
+  const selecionado=atributoSelecionado===a;
+  const status=selecionado?' — SELECIONADO':'';
+  return `<button type="button" class="linha-interativa ${selecionado?'selected':''}" aria-label="${nomesAtributos[a]}: ${valor}${status}${interativa?'. Ative para selecionar este atributo.':''}" aria-pressed="${selecionado}" title="${nomesAtributos[a]}: ${valor}${status}" ${interativa?`onclick="selecionarAtributo('${a}',this)"`:'disabled'}><span class="attr-visible"><span class="attr-name">${nomesAtributos[a]}</span><strong class="attr-value">${valor}</strong>${selecionado?'<span class="attr-status">SELECIONADO</span>':''}</span></button>`;
  }).join("")}</div>`;
 }
 function confirmarEscolha(){
@@ -243,12 +279,13 @@ function confirmarEscolha(){
  renderizarCartaComAtributos(document.getElementById("playerCard"),cartaEscolhida,true);
  document.getElementById("duelButton").disabled=true;
  mostrarEtapa("stageAttribute");
+ anunciar(`Sua carta é ${descreverCarta(cartaEscolhida)} Escolha um dos atributos visíveis.`);
 }
 function selecionarAtributo(attr,el){
  atributoSelecionado=attr;
  document.querySelectorAll("#playerCard .linha-interativa").forEach(x=>x.classList.remove("selected"));
  el.classList.add("selected");document.getElementById("duelButton").disabled=false;
- anunciar(`${nomesAtributos[attr]} selecionado. Valor da sua carta: ${cartaEscolhida.atributos[attr]}.`);
+ anunciar(`${nomesAtributos[attr]} selecionado. Valor na sua carta: ${cartaEscolhida.atributos[attr]}. O atributo está marcado com a palavra SELECIONADO.`);
 }
 function duelar(){
  if(!atributoSelecionado||!cartaEscolhida||!cartaBotEscolhida)return;
@@ -262,15 +299,16 @@ function duelar(){
  else if(vB>vJ){vitoriasB++;texto=`O Bot venceu a rodada! 🤖 ${vJ} × ${vB}`;}
  else{texto=`Empate na rodada! 🤝 ${vJ} × ${vB}`;}
  document.getElementById("resultText").textContent=texto;
- anunciar(`${texto} ${nomesAtributos[atributoSelecionado]}: você ${vJ}, bot ${vB}.`);
+ anunciar(`${texto} ${nomesAtributos[atributoSelecionado]}: sua carta ${cartaEscolhida.nome}, valor ${vJ}; carta do bot ${cartaBotEscolhida.nome}, valor ${vB}.`);
  document.getElementById("roundInfo").textContent=`Atributo: ${nomesAtributos[atributoSelecionado]} | Placar: você ${vitoriasJ} × ${vitoriasB} bot`;
  atualizarPlacar();
  const acabou=(vitoriasJ===2||vitoriasB===2||rodada===3);
  document.getElementById("nextRound").style.display=acabou?"none":"inline-block";
  document.getElementById("restart").style.display=acabou?"inline-block":"none";
  if(acabou){
-  encerrarJogo();
-  return;
+  document.getElementById("nextRound").style.display="none";
+  document.getElementById("restart").style.display="inline-block";
+  document.getElementById("roundInfo").textContent += " | Partida encerrada.";
  }
  mostrarEtapa("stageResult");
 }
@@ -291,18 +329,21 @@ function encerrarJogo(){
 function anunciar(mensagem){
  const area=document.getElementById("accessAnnouncer");
  if(area) area.textContent=mensagem;
- if(window.speechSynthesis && window.__leituraAutomatica){
-  falar(mensagem);
- }
+ if(window.speechSynthesis && window.__leituraAutomatica) falar(mensagem);
 }
 function falar(texto){
- if(!("speechSynthesis" in window)){
-  anunciarSemVoz("Este navegador não oferece leitura de voz. Experimente um leitor de tela do sistema.");
+ if(!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance==="undefined"){
+  anunciarSemVoz("Este navegador não oferece leitura de voz. Use o leitor de tela do aparelho.");
   return;
  }
  window.speechSynthesis.cancel();
- const fala=new SpeechSynthesisUtterance(texto);
- fala.lang="pt-BR";fala.rate=0.92;fala.pitch=1;
+ const fala=new SpeechSynthesisUtterance(String(texto||"Não há conteúdo para ler."));
+ fala.lang="pt-BR";fala.rate=0.88;fala.pitch=1;
+ // Aguarda a lista de vozes do navegador quando ela ainda não foi carregada.
+ const vozes=window.speechSynthesis.getVoices();
+ const vozPt=vozes.find(v=>/^pt(-|_)?BR$/i.test(v.lang))||vozes.find(v=>/^pt/i.test(v.lang));
+ if(vozPt) fala.voice=vozPt;
+ fala.onerror=()=>anunciarSemVoz("Não foi possível iniciar a leitura de voz neste navegador.");
  window.speechSynthesis.speak(fala);
 }
 function anunciarSemVoz(texto){
@@ -328,30 +369,40 @@ function alternarTextoGrande(){
  botao.textContent=ativo?"Texto normal":"Aumentar texto";
  anunciarSemVoz(ativo?"Texto ampliado.":"Tamanho de texto normal.");
 }
+function descreverCarta(carta){
+ if(!carta) return "Carta não selecionada.";
+ const detalhes=atributos.map(a=>`${nomesAtributos[a]}: ${carta.atributos[a]}`).join("; ");
+ return `${carta.nome}. Atributos: ${detalhes}.`;
+}
 function textoDaTelaAtual(){
  const etapa=document.querySelector(".stage.active");
  if(!etapa) return "Tela do jogo.";
  const clone=etapa.cloneNode(true);
  clone.querySelectorAll(".sr-only").forEach(e=>e.remove());
  let texto=clone.innerText||clone.textContent||"";
- texto=texto.replace(/\\s+/g," ").trim();
+ texto=texto.replace(/\s+/g," ").trim();
  const hud=document.getElementById("gameHud");
  if(hud && hud.classList.contains("active")) texto=hud.innerText+" "+texto;
  // Complementa a tela de seleção com nomes claros das cartas disponíveis.
  if(etapa.id==="stageSelect" && typeof opcoesJogador!=="undefined"){
-  texto+=" Suas cartas: "+opcoesJogador.map((c,i)=>`${i+1}: ${c.nome}`).join("; ")+".";
+  texto+=" Suas cartas disponíveis: "+opcoesJogador.map((c,i)=>`Carta ${i+1}: ${descreverCarta(c)}`).join(" ")+".";
  }
- if(etapa.id==="stageAttribute" && typeof cartaEscolhida!=="undefined" && cartaEscolhida){
-  texto+=" Atributos da sua carta: "+atributos.map(a=>`${nomesAtributos[a]} ${cartaEscolhida.atributos[a]}`).join("; ")+".";
+ if(etapa.id==="stageAttribute" && cartaEscolhida){
+  texto+=" Carta escolhida: "+descreverCarta(cartaEscolhida);
+  texto+=" Os atributos abaixo são botões. Toque em um para escolher.";
+  if(atributoSelecionado) texto+=` Atributo selecionado: ${nomesAtributos[atributoSelecionado]}, valor ${cartaEscolhida.atributos[atributoSelecionado]}.`;
  }
- if(etapa.id==="stageResult" && typeof cartaEscolhida!=="undefined" && cartaEscolhida && cartaBotEscolhida){
-  texto+=" Sua carta: "+cartaEscolhida.nome+". Carta do bot: "+cartaBotEscolhida.nome+".";
+ if(etapa.id==="stageResult" && cartaEscolhida && cartaBotEscolhida){
+  texto+=" Sua carta: "+descreverCarta(cartaEscolhida)+" Carta do bot: "+descreverCarta(cartaBotEscolhida);
+  if(atributoSelecionado) texto+=` Atributo da disputa: ${nomesAtributos[atributoSelecionado]}. Valor da sua carta ${cartaEscolhida.atributos[atributoSelecionado]}; valor da carta do bot ${cartaBotEscolhida.atributos[atributoSelecionado]}.`;
  }
  return texto||"Conteúdo da tela.";
 }
 function lerTelaAtual(){
  window.__leituraAutomatica=true;
- falar(textoDaTelaAtual());
+ const conteudo=textoDaTelaAtual();
+ falar(conteudo);
+ anunciarSemVoz("Leitura iniciada. A leitura automática continuará ao mudar de etapa.");
 }
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape") pararLeitura();
